@@ -250,7 +250,7 @@ ODBC Driver 18 for SQL Server.
 Git.
 1. Clone the Repository
 bash
-git clone https://github.com/YOUR_USERNAME/smart-car-showroom-management.git
+git clone https://github.com/UsmanHashmi856/DB-Project/
 cd smart-car-showroom-management
 
 2. Database Setup
