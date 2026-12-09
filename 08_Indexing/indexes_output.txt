@@ -1,0 +1,55 @@
+Test run on Microsoft SQL Server 2022 (Docker), 30 Nov 2026 16:37 UTC
+
+Script: 08_Indexing/indexes.sql
+
+Changed database context to 'SmartCarShowroomDB'.
+TableName IndexName IndexType IsUnique IndexColumns
+--------- --------- --------- -------- ------------
+Accessories PK_Accessories CLUSTERED 1 PartID
+Approval_History PK_Approval_History CLUSTERED 1 HistoryID
+Approval_Requests PK_Approval_Requests CLUSTERED 1 RequestID
+Audit_Logs PK_Audit_Logs CLUSTERED 1 AuditID
+Bookings PK_Bookings CLUSTERED 1 BookingID
+Bookings UQ_Bookings_InquiryID NONCLUSTERED 1 InquiryID
+Bookings UX_Bookings_ActiveVehicle NONCLUSTERED 1 VehicleID
+Branches PK_Branches CLUSTERED 1 BranchID
+Branches UQ_Branches_BranchName NONCLUSTERED 1 BranchName
+Car_Models PK_Car_Models CLUSTERED 1 CarModelID
+Car_Models UQ_CarModels_MakeModelVariant NONCLUSTERED 1 Make, ModelName, Variant
+Consultant_Activities PK_Consultant_Activities CLUSTERED 1 ActivityID
+Customers PK_Customers CLUSTERED 1 CustomerID
+Customers UQ_Customers_CNIC NONCLUSTERED 1 CNIC
+Customers UQ_Customers_Phone NONCLUSTERED 1 Phone
+Expenses PK_Expenses CLUSTERED 1 ExpenseID
+Inquiries PK_Inquiries CLUSTERED 1 InquiryID
+Inquiries IX_Inquiries_ConsultantID_InquiryStatus NONCLUSTERED 0 ConsultantID, InquiryStatus
+Inquiries IX_Inquiries_InquiryStatus NONCLUSTERED 0 InquiryStatus
+Inventory_Transactions PK_Inventory_Transactions CLUSTERED 1 TransactionID
+Inventory_Transactions IX_InventoryTransactions_TransactionDate NONCLUSTERED 0 TransactionDate
+Invoices PK_Invoices CLUSTERED 1 InvoiceID
+Invoices UQ_Invoices_InvoiceNumber NONCLUSTERED 1 InvoiceNumber
+Invoices UQ_Invoices_PaymentID NONCLUSTERED 1 PaymentID
+Part_Stock PK_Part_Stock CLUSTERED 1 StockID
+Part_Stock UQ_PartStock_PartBranch NONCLUSTERED 1 PartID, BranchID
+Parts PK_Parts CLUSTERED 1 PartID
+Parts UQ_Parts_PartNumber NONCLUSTERED 1 PartNumber
+Payments PK_Payments CLUSTERED 1 PaymentID
+Payments IX_Payments_BookingID NONCLUSTERED 0 BookingID
+Payments IX_Payments_PaymentDate NONCLUSTERED 0 PaymentDate
+Roles PK_Roles CLUSTERED 1 RoleID
+Roles UQ_Roles_RoleName NONCLUSTERED 1 RoleName
+Sales_Consultants PK_Sales_Consultants CLUSTERED 1 ConsultantID
+Sales_Consultants UQ_SalesConsultants_UserID NONCLUSTERED 1 UserID
+Service_Jobs PK_Service_Jobs CLUSTERED 1 ServiceJobID
+Test_Drives PK_Test_Drives CLUSTERED 1 TestDriveID
+Users PK_Users CLUSTERED 1 UserID
+Users UQ_Users_Email NONCLUSTERED 1 Email
+Users UQ_Users_Username NONCLUSTERED 1 Username
+Vehicles PK_Vehicles CLUSTERED 1 VehicleID
+Vehicles IX_Vehicles_BranchID_VehicleStatus NONCLUSTERED 0 BranchID, VehicleStatus
+Vehicles IX_Vehicles_CarModelID_BranchID_VehicleStatus NONCLUSTERED 0 CarModelID, BranchID, VehicleStatus
+Vehicles UQ_Vehicles_VIN NONCLUSTERED 1 VIN
+Workshops PK_Workshops CLUSTERED 1 WorkshopID
+Workshops UQ_Workshops_WorkshopName NONCLUSTERED 1 WorkshopName
+
+(46 rows affected)
