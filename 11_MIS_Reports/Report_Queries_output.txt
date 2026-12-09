@@ -1,1 +1,204 @@
+Changed database context to 'SmartCarShowroomDB'.
+BranchName CarsBooked SalesValue TotalDiscount
+---------- ---------- ---------- -------------
+Lahore Gulberg Showroom 3 23410000.00 50000.00
+Islamabad Blue Area Showroom 3 22500000.00 .00
+Karachi Shahrah-e-Faisal Showroom 2 11450000.00 50000.00
+Faisalabad Canal Road Showroom 2 10100000.00 .00
+Rawalpindi Saddar Showroom 2 9850000.00 150000.00
 
+(5 rows affected)
+BookingID BookingDate CarModel ConsultantName SalePrice DiscountAmount NetPrice BookingStatus DeliveryDate
+--------- ----------- -------- -------------- --------- -------------- -------- ------------- ------------
+11 2026-09-27 11:30:00.000 Toyota Corolla Hamza Tariq 6900000.00 .00 6900000.00 Confirmed NULL
+6 2026-09-21 20:30:00.000 Honda Civic Hamza Tariq 7160000.00 25000.00 7135000.00 Completed 2026-09-30
+1 2026-09-11 16:15:00.000 Honda Civic Ayesha Malik 9400000.00 25000.00 9375000.00 Completed 2026-09-22
+
+(3 rows affected)
+CarModel CarsBooked SalesValue
+-------- ---------- ----------
+Toyota Corolla 4 25575000.00
+Honda Civic 2 16510000.00
+Honda City 2 11175000.00
+Hyundai Tucson 1 11500000.00
+Toyota Yaris 1 5400000.00
+Suzuki Cultus 1 3950000.00
+Suzuki Alto 1 3200000.00
+
+(7 rows affected)
+SalesMonth CarsBooked SalesValue
+---------- ---------- ----------
+2026-09 11 71710000.00
+2026-10 1 5600000.00
+
+(2 rows affected)
+BranchName AvailableCars ListValue
+---------- ------------- ---------
+Karachi Shahrah-e-Faisal Showroom 8 65290000.00
+Lahore Gulberg Showroom 8 61600000.00
+Islamabad Blue Area Showroom 6 38440000.00
+Rawalpindi Saddar Showroom 4 15980000.00
+Faisalabad Canal Road Showroom 2 10200000.00
+
+(5 rows affected)
+VehicleID VIN CarModel BranchName SellingPrice StockInDate
+--------- --- -------- ---------- ------------ -----------
+33 MR0CO101442774963 Toyota Corolla Faisalabad Canal Road Showroom 6900000.00 2026-07-19
+31 MA3CU353619421573 Suzuki Cultus Rawalpindi Saddar Showroom 4100000.00 2026-09-05
+2 MR0CO258610401483 Toyota Corolla Lahore Gulberg Showroom 6900000.00 2026-10-14
+18 MRHCI746166329431 Honda City Islamabad Blue Area Showroom 5600000.00 2026-11-17
+
+(4 rows affected)
+AgeGroup Cars SortKey
+-------- ---- -------
+0-30 days 5 4
+31-60 days 4 37
+61-90 days 4 65
+Over 90 days 15 100
+
+(4 rows affected)
+BranchName AvailableCars ReservedCars SoldNotDelivered CarStockValue AvgDaysInStock PartsInStock LowStockParts
+---------- ------------- ------------ ---------------- ------------- -------------- ------------ -------------
+Lahore Gulberg Showroom 8 1 0 63210000.00 72 425 0
+Islamabad Blue Area Showroom 6 1 1 40520000.00 100 285 1
+Karachi Shahrah-e-Faisal Showroom 8 0 1 60810000.00 86 358 0
+Rawalpindi Saddar Showroom 4 1 0 18430000.00 81 185 3
+Faisalabad Canal Road Showroom 2 1 0 15650000.00 152 193 0
+
+(5 rows affected)
+InquiryStatus Inquiries
+------------- ---------
+New 7
+Booked 6
+Contacted 6
+Delivered 6
+Test Drive 4
+Negotiation 4
+Lost 3
+
+(7 rows affected)
+Consultant BranchName Leads Won Lost ConversionPercent
+---------- ---------- ----- --- ---- -----------------
+Maryam Javed Faisalabad Canal Road Showroom 5 2 1 40.0
+Zain Abbas Rawalpindi Saddar Showroom 5 2 0 40.0
+Hamza Tariq Lahore Gulberg Showroom 4 2 1 50.0
+Sana Iqbal Islamabad Blue Area Showroom 3 2 0 66.7
+Fatima Noor Karachi Shahrah-e-Faisal Showroom 4 1 0 25.0
+Ayesha Malik Lahore Gulberg Showroom 4 1 0 25.0
+Usman Shah Karachi Shahrah-e-Faisal Showroom 3 1 0 33.3
+Bilal Ahmed Islamabad Blue Area Showroom 3 1 1 33.3
+
+(8 rows affected)
+Consultant LeadsContacted AvgHoursToFirstContact
+---------- -------------- ----------------------
+Bilal Ahmed 3 11.905555
+Hamza Tariq 3 16.661111
+Usman Shah 3 20.272222
+Zain Abbas 5 25.509999
+Ayesha Malik 4 25.570833
+Sana Iqbal 3 27.777777
+Maryam Javed 5 28.639999
+Fatima Noor 3 32.233333
+
+(8 rows affected)
+BranchName DeliveredCars AvgDays MinDays MaxDays
+---------- ------------- ------- ------- -------
+Islamabad Blue Area Showroom 1 9.000000 9 9
+Lahore Gulberg Showroom 2 10.000000 9 11
+Karachi Shahrah-e-Faisal Showroom 1 11.000000 11 11
+Rawalpindi Saddar Showroom 1 13.000000 13 13
+Faisalabad Canal Road Showroom 1 14.000000 14 14
+
+(5 rows affected)
+BranchName YearNo MonthNo Income Refunds Expenses NetCashFlow MonthlyBudget
+---------- ------ ------- ------ ------- -------- ----------- -------------
+Faisalabad Canal Road Showroom 2026 9 4230000.00 .00 263000.00 3967000.00 12000000.00
+Islamabad Blue Area Showroom 2026 9 16900000.00 .00 5200000.00 11700000.00 22000000.00
+Karachi Shahrah-e-Faisal Showroom 2026 9 11450000.00 .00 251000.00 11199000.00 28000000.00
+Lahore Gulberg Showroom 2026 9 17540000.00 .00 324000.00 17216000.00 25000000.00
+Rawalpindi Saddar Showroom 2026 9 6490000.00 .00 210000.00 6280000.00 15000000.00
+Faisalabad Canal Road Showroom 2026 10 .00 .00 4173000.00 -4173000.00 12000000.00
+Islamabad Blue Area Showroom 2026 10 1120000.00 .00 3540000.00 -2420000.00 22000000.00
+Karachi Shahrah-e-Faisal Showroom 2026 10 .00 .00 5657000.00 -5657000.00 28000000.00
+Lahore Gulberg Showroom 2026 10 .00 .00 5905000.00 -5905000.00 25000000.00
+Rawalpindi Saddar Showroom 2026 10 .00 .00 278000.00 -278000.00 15000000.00
+Faisalabad Canal Road Showroom 2026 11 450000.00 450000.00 4748000.00 -4748000.00 12000000.00
+Islamabad Blue Area Showroom 2026 11 .00 .00 4059000.00 -4059000.00 22000000.00
+Karachi Shahrah-e-Faisal Showroom 2026 11 .00 .00 394000.00 -394000.00 28000000.00
+Lahore Gulberg Showroom 2026 11 .00 .00 3566000.00 -3566000.00 25000000.00
+Rawalpindi Saddar Showroom 2026 11 .00 .00 185000.00 -185000.00 15000000.00
+
+(15 rows affected)
+PaymentType PaymentMethod Payments Total
+----------- ------------- -------- -----
+Advance Bank Transfer 8 9410000.00
+Advance Cash 5 4390000.00
+Refund Bank Transfer 1 450000.00
+Remaining Installments 3 16825000.00
+Remaining Bank Leasing 3 15345000.00
+Remaining Bank Transfer 2 12210000.00
+
+(6 rows affected)
+Category Expenses Total
+-------- -------- -----
+Procurement 8 35820000.00
+Transport 11 1236000.00
+Workshop 9 914000.00
+Utilities 6 567000.00
+Commission 5 216000.00
+
+(5 rows affected)
+CarModel CarsSold Revenue Margin
+-------- -------- ------- ------
+Toyota Corolla 4 25575000.00 2025000.00
+Honda Civic 2 16510000.00 1360000.00
+Hyundai Tucson 1 11500000.00 830000.00
+Honda City 2 11175000.00 775000.00
+Toyota Yaris 1 5400000.00 450000.00
+Suzuki Alto 1 3200000.00 280000.00
+Suzuki Cultus 1 3950000.00 160000.00
+
+(7 rows affected)
+RequestType Pending OldestHours
+----------- ------- -----------
+Discount 1 21
+Procurement 1 46
+Vehicle Transfer 1 73
+
+(3 rows affected)
+RequestType RequestStatus Requests AvgHoursToDecide
+----------- ------------- -------- ----------------
+Discount Approved 1 3.000000
+Discount Pending 1 NULL
+Discount Rejected 1 3.000000
+Procurement Approved 1 3.000000
+Procurement Pending 1 NULL
+Refund Approved 1 3.000000
+Vehicle Transfer Approved 1 3.000000
+Vehicle Transfer Pending 1 NULL
+
+(8 rows affected)
+Workshop JobStatus Jobs Overdue ServiceIncome PartsCost
+-------- --------- ---- ------- ------------- ---------
+Blue Area Service Centre Assigned 1 1 15500.00 .00
+Blue Area Service Centre Completed 1 0 .00 .00
+Blue Area Service Centre In Progress 1 1 8500.00 2200.00
+Canal Road Service Centre Completed 1 0 15500.00 12950.00
+Canal Road Service Centre In Progress 1 1 22000.00 .00
+Gulberg Service Centre Assigned 1 1 22000.00 .00
+Gulberg Service Centre Completed 1 0 .00 .00
+Karachi Main Service Centre Completed 2 0 24000.00 60400.00
+Not assigned Pending 2 2 28500.00 .00
+Saddar Service Centre Cancelled 1 0 .00 .00
+Saddar Service Centre Completed 1 0 8500.00 .00
+Saddar Service Centre In Progress 1 1 15500.00 12950.00
+
+(12 rows affected)
+PartNumber PartName BranchName Quantity ReorderLevel
+---------- -------- ---------- -------- ------------
+TY-OF-1001 Oil Filter (Toyota) Rawalpindi Saddar Showroom 3 5
+GN-EO-0001 Engine Oil 5W-30 (4 Litre) Rawalpindi Saddar Showroom 3 5
+GN-BT-0003 Battery 12V 55Ah Rawalpindi Saddar Showroom 4 5
+GN-EO-0001 Engine Oil 5W-30 (4 Litre) Islamabad Blue Area Showroom 4 5
+
+(4 rows affected)
