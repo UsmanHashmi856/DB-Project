@@ -1,0 +1,119 @@
+Test run on Microsoft SQL Server 2022 (Docker), 30 Nov 2026 16:37 UTC
+
+Script: 07_Views/views.sql
+
+Changed database context to 'SmartCarShowroomDB'.
+VehicleID Make ModelName Colour SellingPrice BranchName DaysInStock
+--------- ---- --------- ------ ------------ ---------- -----------
+36 Suzuki Swift Graphite Grey 4600000.00 Faisalabad Canal Road Showroom 182
+4 Honda Civic Super White 9400000.00 Lahore Gulberg Showroom 173
+16 KIA Picanto Silver Metallic 3900000.00 Islamabad Blue Area Showroom 168
+29 Honda City Crystal Pearl 5600000.00 Rawalpindi Saddar Showroom 165
+40 Toyota Corolla Silver Metallic 4990000.00 Karachi Shahrah-e-Faisal Showroom 165
+
+(5 rows affected)
+InquiryID CustomerName InquiryStatus ConsultantName LastActivity DaysOpen
+--------- ------------ ------------- -------------- ------------ --------
+7 Hassan Mirza Booked Bilal Ahmed 2026-09-17 22:53:00.000 77
+8 Iqra Shahid Booked Fatima Noor 2026-09-22 10:54:00.000 74
+9 Omer Farooq Booked Zain Abbas 2026-09-22 00:41:00.000 73
+10 Mehwish Anwar Booked Maryam Javed 2026-09-25 13:33:00.000 71
+11 Tahir Mahmood Booked Hamza Tariq 2026-09-25 12:38:00.000 70
+
+(5 rows affected)
+BranchName YearNo MonthNo Income Refunds Expenses
+---------- ------ ------- ------ ------- --------
+Faisalabad Canal Road Showroom 2026 9 4230000.00 .00 263000.00
+Islamabad Blue Area Showroom 2026 9 16900000.00 .00 5200000.00
+Karachi Shahrah-e-Faisal Showroom 2026 9 11450000.00 .00 251000.00
+Lahore Gulberg Showroom 2026 9 17540000.00 .00 324000.00
+Rawalpindi Saddar Showroom 2026 9 6490000.00 .00 210000.00
+
+(5 rows affected)
+ServiceJobID CustomerName Vehicle JobStatus PartsCost IsOverdue
+------------ ------------ ------- --------- --------- ---------
+7 Shahzaib Khan ICT-23-1188 In Progress 12950.00 Yes
+8 Hassan Mirza KHI-21-6655 In Progress 2200.00 Yes
+9 Mehwish Anwar LEA-21-4532 In Progress .00 Yes
+11 Amna Riaz BKR-19-3321 Assigned .00 Yes
+12 Junaid Akram RIL-23-1044 Pending .00 Yes
+13 Iqra Shahid FDA-20-7781 Pending .00 Yes
+
+(6 rows affected)
+BranchID BranchName City AvailableCars ReservedCars SoldNotDelivered CarStockValue AvgDaysInStock PartsInStock LowStockParts
+-------- ---------- ---- ------------- ------------ ---------------- ------------- -------------- ------------ -------------
+1 Lahore Gulberg Showroom Lahore 6 3 0 63210000.00 90 424 0
+2 Islamabad Blue Area Showroom Islamabad 6 0 1 35260000.00 107 305 1
+3 Karachi Shahrah-e-Faisal Showroom Karachi 7 1 1 60810000.00 95 358 0
+4 Rawalpindi Saddar Showroom Rawalpindi 4 1 0 18430000.00 88 185 3
+5 Faisalabad Canal Road Showroom Faisalabad 2 1 0 15650000.00 159 193 0
+
+(5 rows affected)
+VIN CarModel VehicleStatus PurchaseCost SellingPrice ExpectedMargin ActualMargin
+--- -------- ------------- ------------ ------------ -------------- ------------
+MR0CO358403967001 Toyota Corolla Reserved 6340000.00 6900000.00 560000.00 535000.00
+MR0CO258610401483 Toyota Corolla Reserved 6450000.00 6900000.00 450000.00 330000.00
+MR0CO640429788277 Toyota Corolla Reserved 5430000.00 5900000.00 470000.00 470000.00
+MRHCI120882145709 Honda Civic Delivered 8620000.00 9400000.00 780000.00 755000.00
+MR0YA138278755809 Toyota Yaris Sold 4950000.00 5400000.00 450000.00 450000.00
+
+(5 rows affected)
+BranchName CarsSold SalesValue AvgDaysToDeliver
+---------- -------- ---------- ----------------
+Faisalabad Canal Road Showroom 2 10100000.00 14
+Islamabad Blue Area Showroom 3 22500000.00 33
+Karachi Shahrah-e-Faisal Showroom 3 17350000.00 11
+Lahore Gulberg Showroom 5 36065000.00 10
+Rawalpindi Saddar Showroom 2 9850000.00 13
+
+(5 rows affected)
+RequestID RequestType RequestStatus RequestedBy DecidedBy HoursToDecide
+--------- ----------- ------------- ----------- --------- -------------
+1 Discount Approved Zain Abbas System Administrator 3
+2 Discount Rejected Maryam Javed System Administrator 3
+3 Vehicle Transfer Approved Nadia Hussain System Administrator 3
+4 Vehicle Transfer Pending Nadia Hussain NULL NULL
+5 Refund Approved Maryam Javed Saad Akhtar 3
+6 Procurement Approved Faisal Mehmood Saad Akhtar 217
+7 Procurement Approved Nadia Hussain Saad Akhtar 3
+8 Discount Approved Hamza Tariq System Administrator 192
+
+(8 rows affected)
+StockID PartID BranchID Quantity ReorderLevel
+------- ------ -------- -------- ------------
+4 1 4 3 5
+25 6 2 4 5
+27 6 4 3 5
+37 8 4 4 5
+
+(4 rows affected)
+VehicleID VIN Make ModelName VehicleStatus
+--------- --- ---- --------- -------------
+1 MR0CO358403967001 Toyota Corolla Reserved
+2 MR0CO258610401483 Toyota Corolla Reserved
+3 MR0CO640429788277 Toyota Corolla Reserved
+5 MRHCI120882145709 Honda Civic Delivered
+12 MR0YA138278755809 Toyota Yaris Sold
+
+(5 rows affected)
+
+(0 rows affected)
+Result ErrorNumber ErrorMessage
+------ ----------- ------------
+Blocked by CHECK OPTION 550 The attempted insert or update failed because the target view either specifies WITH CHECK OPTION or spans a view that specifies WITH CHECK OPTION and one or more rows resulting from the operation did not qualify under the CHECK OPTION constraint.
+
+(1 rows affected)
+ViewName
+--------
+Approval_Workflow_View
+Available_Vehicles_View
+Branch_Inventory_View
+Consultant_Lead_View
+Finance_Summary_View
+Low_Stock_Parts_View
+Sales_Report_View
+Vehicle_Basic_View
+Vehicle_Profit_View
+Workshop_Job_View
+
+(10 rows affected)

@@ -1,0 +1,236 @@
+Test run on Microsoft SQL Server 2022 (Docker), 30 Nov 2026 16:37 UTC
+
+Script: 07_Views/view_latency_test.sql
+
+Changed database context to 'SmartCarShowroomDB'.
+StmtText
+--------
+-- R1 direct
+SELECT b.BranchName, COUNT(*) AS AvailableCars, AVG(v.SellingPrice) AS AvgPrice
+FROM Vehicles v
+JOIN Car_Models cm ON cm.CarModelID = v.CarModelID
+JOIN Branches b ON b.BranchID = v.BranchID
+WHERE v.VehicleStatus = 'Available'
+GROUP BY b.BranchName;
+StmtText
+--------
+  |--Nested Loops(Inner Join, OUTER REFERENCES:([v].[BranchID]))
+       |--Compute Scalar(DEFINE:([Expr1003]=CONVERT_IMPLICIT(int,[Expr1011],0), [Expr1004]=CASE WHEN [Expr1011]=(0) THEN NULL ELSE [Expr1012]/CONVERT_IMPLICIT(decimal(19,0),[Expr1011],0) END))
+       |    |--Hash Match(Aggregate, HASH:([v].[BranchID]) DEFINE:([Expr1011]=COUNT(*), [Expr1012]=SUM([SmartCarShowroomDB].[dbo].[Vehicles].[SellingPrice] as [v].[SellingPrice])))
+       |         |--Clustered Index Scan(OBJECT:([SmartCarShowroomDB].[dbo].[Vehicles].[PK_Vehicles] AS [v]), WHERE:([SmartCarShowroomDB].[dbo].[Vehicles].[VehicleStatus] as [v].[VehicleStatus]='Available'))
+       |--Clustered Index Seek(OBJECT:([SmartCarShowroomDB].[dbo].[Branches].[PK_Branches] AS [b]), SEEK:([b].[BranchID]=[SmartCarShowroomDB].[dbo].[Vehicles].[BranchID] as [v].[BranchID]) ORDERED FORWARD)
+StmtText
+--------
+-- R1 through the view
+SELECT BranchName, COUNT(*) AS AvailableCars, AVG(SellingPrice) AS AvgPrice
+FROM Available_Vehicles_View
+GROUP BY BranchName;
+StmtText
+--------
+  |--Nested Loops(Inner Join, OUTER REFERENCES:([v].[BranchID]))
+       |--Compute Scalar(DEFINE:([Expr1004]=CONVERT_IMPLICIT(int,[Expr1013],0), [Expr1005]=CASE WHEN [Expr1013]=(0) THEN NULL ELSE [Expr1014]/CONVERT_IMPLICIT(decimal(19,0),[Expr1013],0) END))
+       |    |--Hash Match(Aggregate, HASH:([v].[BranchID]) DEFINE:([Expr1013]=COUNT(*), [Expr1014]=SUM([SmartCarShowroomDB].[dbo].[Vehicles].[SellingPrice] as [v].[SellingPrice])))
+       |         |--Clustered Index Scan(OBJECT:([SmartCarShowroomDB].[dbo].[Vehicles].[PK_Vehicles] AS [v]), WHERE:([SmartCarShowroomDB].[dbo].[Vehicles].[VehicleStatus] as [v].[VehicleStatus]='Available'))
+       |--Clustered Index Seek(OBJECT:([SmartCarShowroomDB].[dbo].[Branches].[PK_Branches] AS [b]), SEEK:([b].[BranchID]=[SmartCarShowroomDB].[dbo].[Vehicles].[BranchID] as [v].[BranchID]) ORDERED FORWARD)
+SQL Server parse and compile time: 
+   CPU time = 2 ms, elapsed time = 4 ms.
+R1 direct query: available cars per branch
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+BranchName AvailableCars AvgPrice
+---------- ------------- --------
+Karachi Shahrah-e-Faisal Showroom 810 9187395.061728
+Lahore Gulberg Showroom 818 9306234.718826
+Rawalpindi Saddar Showroom 732 9395601.092896
+Faisalabad Canal Road Showroom 765 9155163.398692
+Islamabad Blue Area Showroom 800 9543800.000000
+Table 'Branches'. Scan count 0, logical reads 10, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Workfile'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Vehicles'. Scan count 1, logical reads 699, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 8 ms,  elapsed time = 7 ms.
+SQL Server parse and compile time: 
+   CPU time = 5 ms, elapsed time = 6 ms.
+R1 through the view: available cars per branch
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+BranchName AvailableCars AvgPrice
+---------- ------------- --------
+Karachi Shahrah-e-Faisal Showroom 810 9187395.061728
+Lahore Gulberg Showroom 818 9306234.718826
+Rawalpindi Saddar Showroom 732 9395601.092896
+Faisalabad Canal Road Showroom 765 9155163.398692
+Islamabad Blue Area Showroom 800 9543800.000000
+Table 'Branches'. Scan count 0, logical reads 10, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Workfile'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Vehicles'. Scan count 1, logical reads 699, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 8 ms,  elapsed time = 7 ms.
+SQL Server parse and compile time: 
+   CPU time = 91 ms, elapsed time = 165 ms.
+R2 direct query: sales by branch and make
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+BranchName Make CarsSold SalesValue
+---------- ---- -------- ----------
+Islamabad Blue Area Showroom Toyota 1488 13785600000.00
+Faisalabad Canal Road Showroom Toyota 1402 13020400000.00
+Rawalpindi Saddar Showroom KIA 551 5131600000.00
+Rawalpindi Saddar Showroom Honda 829 7674400000.00
+Faisalabad Canal Road Showroom Honda 801 7650500000.00
+Lahore Gulberg Showroom KIA 548 5012900000.00
+Karachi Shahrah-e-Faisal Showroom Hyundai 306 2710100000.00
+Islamabad Blue Area Showroom Honda 862 8075300000.00
+Lahore Gulberg Showroom Hyundai 315 2880700000.00
+Rawalpindi Saddar Showroom Hyundai 317 2877400000.00
+Karachi Shahrah-e-Faisal Showroom KIA 610 5595600000.00
+Lahore Gulberg Showroom Suzuki 802 7510300000.00
+Karachi Shahrah-e-Faisal Showroom Suzuki 830 7561400000.00
+Lahore Gulberg Showroom Honda 856 7812510000.00
+Lahore Gulberg Showroom Toyota 1421 13086355000.00
+Islamabad Blue Area Showroom KIA 579 5417800000.00
+Karachi Shahrah-e-Faisal Showroom Honda 826 7616075000.00
+Islamabad Blue Area Showroom Suzuki 889 8327900000.00
+Karachi Shahrah-e-Faisal Showroom Toyota 1443 13464475000.00
+Rawalpindi Saddar Showroom Toyota 1471 13520100000.00
+Rawalpindi Saddar Showroom Suzuki 816 7510550000.00
+Faisalabad Canal Road Showroom KIA 599 5690700000.00
+Faisalabad Canal Road Showroom Suzuki 869 8041500000.00
+Islamabad Blue Area Showroom Hyundai 288 2710700000.00
+Faisalabad Canal Road Showroom Hyundai 297 2836300000.00
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Workfile'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Vehicles'. Scan count 1, logical reads 195, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Bookings'. Scan count 1, logical reads 159, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Car_Models'. Scan count 1, logical reads 2, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Branches'. Scan count 1, logical reads 2, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 32 ms,  elapsed time = 33 ms.
+SQL Server parse and compile time: 
+   CPU time = 8 ms, elapsed time = 9 ms.
+R2 through the view: sales by branch and make
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+BranchName Make CarsSold SalesValue
+---------- ---- -------- ----------
+Islamabad Blue Area Showroom Toyota 1488 13785600000.00
+Faisalabad Canal Road Showroom Toyota 1402 13020400000.00
+Rawalpindi Saddar Showroom KIA 551 5131600000.00
+Rawalpindi Saddar Showroom Honda 829 7674400000.00
+Faisalabad Canal Road Showroom Honda 801 7650500000.00
+Lahore Gulberg Showroom KIA 548 5012900000.00
+Karachi Shahrah-e-Faisal Showroom Hyundai 306 2710100000.00
+Islamabad Blue Area Showroom Honda 862 8075300000.00
+Lahore Gulberg Showroom Hyundai 315 2880700000.00
+Rawalpindi Saddar Showroom Hyundai 317 2877400000.00
+Karachi Shahrah-e-Faisal Showroom KIA 610 5595600000.00
+Lahore Gulberg Showroom Suzuki 802 7510300000.00
+Karachi Shahrah-e-Faisal Showroom Suzuki 830 7561400000.00
+Lahore Gulberg Showroom Honda 856 7812510000.00
+Lahore Gulberg Showroom Toyota 1421 13086355000.00
+Islamabad Blue Area Showroom KIA 579 5417800000.00
+Karachi Shahrah-e-Faisal Showroom Honda 826 7616075000.00
+Islamabad Blue Area Showroom Suzuki 889 8327900000.00
+Karachi Shahrah-e-Faisal Showroom Toyota 1443 13464475000.00
+Rawalpindi Saddar Showroom Toyota 1471 13520100000.00
+Rawalpindi Saddar Showroom Suzuki 816 7510550000.00
+Faisalabad Canal Road Showroom KIA 599 5690700000.00
+Faisalabad Canal Road Showroom Suzuki 869 8041500000.00
+Islamabad Blue Area Showroom Hyundai 288 2710700000.00
+Faisalabad Canal Road Showroom Hyundai 297 2836300000.00
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Workfile'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Vehicles'. Scan count 1, logical reads 195, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Bookings'. Scan count 1, logical reads 159, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Car_Models'. Scan count 1, logical reads 2, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Branches'. Scan count 1, logical reads 2, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 32 ms,  elapsed time = 33 ms.
+SQL Server parse and compile time: 
+   CPU time = 76 ms, elapsed time = 76 ms.
+R3 direct query: latest 20 open leads of consultant 3
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+InquiryID FullName Phone InquiryStatus InquiryDate
+--------- -------- ----- ------------- -----------
+8643 Test Customer 9026 0399-0009026 New 2026-11-30 12:36:14.513
+54753 Test Customer 18594 0399-0018594 Contacted 2026-11-30 11:58:16.073
+29963 Test Customer 6169 0399-0006169 Contacted 2026-11-30 05:05:15.197
+96255 Test Customer 19039 0399-0019039 New 2026-11-30 00:07:17.643
+31953 Test Customer 12726 0399-0012726 New 2026-11-29 22:23:15.277
+50377 Test Customer 17332 0399-0017332 New 2026-11-29 20:14:15.933
+59499 Test Customer 19708 0399-0019708 New 2026-11-29 19:54:16.233
+92337 Test Customer 12297 0399-0012297 New 2026-11-29 14:58:17.500
+1686 Test Customer 14920 0399-0014920 New 2026-11-29 12:55:14.160
+60737 Test Customer 2110 0399-0002110 Contacted 2026-11-29 11:27:16.277
+59243 Test Customer 14055 0399-0014055 Contacted 2026-11-29 08:28:16.227
+56668 Test Customer 2252 0399-0002252 New 2026-11-29 07:04:16.140
+92909 Test Customer 19950 0399-0019950 Contacted 2026-11-29 04:14:17.520
+26385 Test Customer 15424 0399-0015424 Contacted 2026-11-29 02:52:15.077
+11583 Test Customer 8532 0399-0008532 Contacted 2026-11-28 19:11:14.610
+65987 Test Customer 31 0399-0000031 Contacted 2026-11-28 17:28:16.453
+84859 Test Customer 14895 0399-0014895 Contacted 2026-11-28 16:36:17.103
+85800 Test Customer 13018 0399-0013018 Contacted 2026-11-28 06:02:17.133
+71683 Test Customer 3372 0399-0003372 New 2026-11-27 00:51:16.647
+99208 Test Customer 19176 0399-0019176 Contacted 2026-11-27 00:33:17.750
+Table 'Customers'. Scan count 0, logical reads 48, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Inquiries'. Scan count 1, logical reads 987, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 12 ms,  elapsed time = 14 ms.
+SQL Server parse and compile time: 
+   CPU time = 33 ms, elapsed time = 33 ms.
+R3 through the view: latest 20 open leads of consultant 3
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+InquiryID CustomerName CustomerPhone InquiryStatus InquiryDate
+--------- ------------ ------------- ------------- -----------
+8643 Test Customer 9026 0399-0009026 New 2026-11-30 12:36:14.513
+54753 Test Customer 18594 0399-0018594 Contacted 2026-11-30 11:58:16.073
+29963 Test Customer 6169 0399-0006169 Contacted 2026-11-30 05:05:15.197
+96255 Test Customer 19039 0399-0019039 New 2026-11-30 00:07:17.643
+31953 Test Customer 12726 0399-0012726 New 2026-11-29 22:23:15.277
+50377 Test Customer 17332 0399-0017332 New 2026-11-29 20:14:15.933
+59499 Test Customer 19708 0399-0019708 New 2026-11-29 19:54:16.233
+92337 Test Customer 12297 0399-0012297 New 2026-11-29 14:58:17.500
+1686 Test Customer 14920 0399-0014920 New 2026-11-29 12:55:14.160
+60737 Test Customer 2110 0399-0002110 Contacted 2026-11-29 11:27:16.277
+59243 Test Customer 14055 0399-0014055 Contacted 2026-11-29 08:28:16.227
+56668 Test Customer 2252 0399-0002252 New 2026-11-29 07:04:16.140
+92909 Test Customer 19950 0399-0019950 Contacted 2026-11-29 04:14:17.520
+26385 Test Customer 15424 0399-0015424 Contacted 2026-11-29 02:52:15.077
+11583 Test Customer 8532 0399-0008532 Contacted 2026-11-28 19:11:14.610
+65987 Test Customer 31 0399-0000031 Contacted 2026-11-28 17:28:16.453
+84859 Test Customer 14895 0399-0014895 Contacted 2026-11-28 16:36:17.103
+85800 Test Customer 13018 0399-0013018 Contacted 2026-11-28 06:02:17.133
+71683 Test Customer 3372 0399-0003372 New 2026-11-27 00:51:16.647
+99208 Test Customer 19176 0399-0019176 Contacted 2026-11-27 00:33:17.750
+Table 'Customers'. Scan count 0, logical reads 48, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Inquiries'. Scan count 1, logical reads 987, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 12 ms,  elapsed time = 17 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+Report AvgMs_Direct AvgMs_View
+------ ------------ ----------
+R1 available cars per branch 1.200000 1.500000
+R2 sales by branch and make 28.650000 30.350000
+R3 latest 20 open leads of consultant 3 12.300000 12.200000
