@@ -1,1 +1,142 @@
+Test run on Microsoft SQL Server 2022 (Docker), 30 Nov 2026 16:36 UTC
 
+Script: 05_Transactions/transactions.sql
+
+Changed database context to 'SmartCarShowroomDB'.
+ObjectName ObjectType
+---------- ----------
+fn_BookingBalance SQL_SCALAR_FUNCTION
+sp_AssignConsultant SQL_STORED_PROCEDURE
+sp_CompleteServiceJob SQL_STORED_PROCEDURE
+sp_CreateBooking SQL_STORED_PROCEDURE
+sp_DeliverVehicle SQL_STORED_PROCEDURE
+sp_IssueParts SQL_STORED_PROCEDURE
+sp_ProcessApproval SQL_STORED_PROCEDURE
+sp_RecordPayment SQL_STORED_PROCEDURE
+sp_SubmitApproval SQL_STORED_PROCEDURE
+
+(9 rows affected)
+
+Script: 05_Transactions/transactions_demo.sql
+
+Changed database context to 'SmartCarShowroomDB'.
+Step VehicleID VehicleStatus
+---- --------- -------------
+Before 1 Available
+Step NewBookingID
+---- ------------
+After 17
+Step VehicleID VehicleStatus
+---- --------- -------------
+After 1 Reserved
+Step InquiryID InquiryStatus
+---- --------- -------------
+After 26 Booked
+Step PaymentID Amount PaymentType InvoiceNumber
+---- --------- ------ ----------- -------------
+After 25 1000000.00 Advance INV-2026-0025
+Step VehicleID VehicleStatus
+---- --------- -------------
+Before 13 Available
+Result ErrorNumber ErrorMessage
+------ ----------- ------------
+Rolled back 547 The INSERT statement conflicted with the CHECK constraint "CK_Payments_Method". The conflict occurred in database "SmartCarShowroomDB", table "dbo.Payments", column 'PaymentMethod'.
+Step VehicleID VehicleStatus
+---- --------- -------------
+After 13 Available
+Step BookingsForInquiry27
+---- --------------------
+After 0
+Result ErrorNumber ErrorMessage
+------ ----------- ------------
+Rolled back 50102 Error: this vehicle is not available any more (already reserved or sold).
+Step ConsultantID FullName ConsultantStatus
+---- ------------ -------- ----------------
+Before 3 Bilal Ahmed Assigned
+Before 4 Sana Iqbal Assigned
+Step AssignedConsultant
+---- ------------------
+After 3
+Step InquiryID ConsultantID InquiryStatus
+---- --------- ------------ -------------
+After 27 3 Contacted
+Step ConsultantID FullName ConsultantStatus
+---- ------------ -------- ----------------
+After 3 Bilal Ahmed Assigned
+After 4 Sana Iqbal Assigned
+Step ConsultantID InquiryID ActivityType
+---- ------------ --------- ------------
+History 3 27 Assigned
+Result ErrorNumber ErrorMessage
+------ ----------- ------------
+Rolled back 50303 Error: no consultant is available in this branch right now.
+Step InquiryID ConsultantID InquiryStatus
+---- --------- ------------ -------------
+After 29 NULL New
+Step Balance VehicleStatus
+---- ------- -------------
+Before 4480000.00 Reserved
+Step InvoiceNumber Balance VehicleStatus
+---- ------------- ------- -------------
+After INV-2026-0027 .00 Sold
+Step UserID TableName RecordID NewValues
+---- ------ --------- -------- ---------
+Audit 14 Payments 27 BookingID=12; Amount=4480000.00; Type=Remaining; Method=Bank Transfer
+Result ErrorNumber ErrorMessage
+------ ----------- ------------
+Rolled back 50204 Error: amount must be more than zero and not more than the remaining balance.
+Step PaymentsForBooking9
+---- -------------------
+Before 1
+Result XactStateBeforeRollback ErrorMessage
+------ ----------------------- ------------
+Rolled back -1 Violation of UNIQUE KEY constraint 'UQ_Invoices_InvoiceNumber'. Cannot insert duplicate key in object 'dbo.Invoices'. The duplicate key value is (INV-2026-0001).
+Step PaymentsForBooking9
+---- -------------------
+After 1
+Step ActivityType Notes
+---- ------------ -----
+After Assigned Lead assigned to consultant
+After Test Drive Test drive scheduled for tomorrow
+Step TestDriveID InquiryID VehicleID TestDriveStatus
+---- ----------- --------- --------- ---------------
+After 24 26 3 Scheduled
+Step BookingID BookingStatus DeliveryDate VehicleStatus
+---- --------- ------------- ------------ -------------
+Delivered 12 Completed 2026-11-30 Delivered
+Result ErrorNumber ErrorMessage
+------ ----------- ------------
+Rolled back 50703 Error: the booking is not fully paid yet.
+Step BookingID DiscountAmount Balance
+---- --------- -------------- -------
+Approved 11 120000.00 5750000.00
+Step StockID Quantity
+---- ------- --------
+Before 35 6
+Step StockID Quantity
+---- ------- --------
+After 35 26
+Step BranchID Category Amount Description
+---- -------- -------- ------ -----------
+Expense 2 Procurement 570000.00 Approved procurement request #6
+Result ErrorNumber ErrorMessage
+------ ----------- ------------
+Rolled back 50405 Error: you are not allowed to approve this type of request.
+Result ErrorNumber ErrorMessage
+------ ----------- ------------
+Rolled back 50407 Error: only an available car can be transferred.
+Step RequestID RequestStatus
+---- --------- -------------
+After 4 Pending
+Step StockID Quantity
+---- ------- --------
+Before 1 40
+Step StockID Quantity
+---- ------- --------
+After 1 39
+Step ServiceJobID JobStatus ServiceCharge CompletedAt
+---- ------------ --------- ------------- -----------
+After 10 Completed 15000.00 2026-11-30 16:36:35.963
+Result ErrorNumber ErrorMessage
+------ ----------- ------------
+Rolled back 50504 Error: this part is stocked in another branch.

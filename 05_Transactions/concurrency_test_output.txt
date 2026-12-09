@@ -1,0 +1,92 @@
+Test run on Microsoft SQL Server 2022 (Docker), 30 Nov 2026 16:36 UTC
+Window 1 = concurrency_session1.sql, Window 2 = concurrency_session2.sql (started about 3 seconds after window 1).
+
+Part A
+Window 1 started at 16:36:36
+Changed database context to 'SmartCarShowroomDB'.
+VehicleID VehicleStatus
+--------- -------------
+3 Available
+
+(1 rows affected)
+
+(1 rows affected)
+Session BookingID InquiryID VehicleID BookingStatus
+------- --------- --------- --------- -------------
+Window 1 19 16 3 Confirmed
+
+(1 rows affected)
+Window 1 finished at 16:36:46
+
+Window 2 started at 16:36:39
+Changed database context to 'SmartCarShowroomDB'.
+Result ErrorNumber ErrorMessage
+------ ----------- ------------
+Window 2: booking refused 50102 Error: this vehicle is not available any more (already reserved or sold).
+
+(1 rows affected)
+Session BookingID InquiryID VehicleID BookingStatus
+------- --------- --------- --------- -------------
+Window 2 19 16 3 Confirmed
+
+(1 rows affected)
+Window 2 finished at 16:36:46
+
+Part B
+Window 1 started at 16:36:46
+Changed database context to 'SmartCarShowroomDB'.
+Message
+-------
+Window 1: car 19 looks Available
+
+(1 rows affected)
+
+(1 rows affected)
+Window 1 finished at 16:36:56
+
+Window 2 started at 16:36:49
+Changed database context to 'SmartCarShowroomDB'.
+Message
+-------
+Window 2: car 19 looks Available
+
+(1 rows affected)
+
+(0 rows affected)
+Result ErrorNumber ErrorMessage
+------ ----------- ------------
+Window 2: booking refused 2601 Cannot insert duplicate key row in object 'dbo.Bookings' with unique index 'UX_Bookings_ActiveVehicle'. The duplicate key value is (19).
+
+(1 rows affected)
+Session BookingID InquiryID VehicleID BookingStatus
+------- --------- --------- --------- -------------
+Window 2 20 28 19 Confirmed
+
+(1 rows affected)
+Window 2 finished at 16:36:59
+
+Part C
+Window 1 started at 16:36:59
+Changed database context to 'SmartCarShowroomDB'.
+
+(1 rows affected)
+Session VehicleID SellingPrice
+------- --------- ------------
+Window 1 4 9400000.00
+
+(1 rows affected)
+Window 1 finished at 16:37:09
+
+Window 2 started at 16:37:02
+Changed database context to 'SmartCarShowroomDB'.
+IsolationLevel VehicleID SellingPrice
+-------------- --------- ------------
+READ UNCOMMITTED (dirty read) 4 1.00
+
+(1 rows affected)
+IsolationLevel VehicleID SellingPrice
+-------------- --------- ------------
+READ COMMITTED 4 9400000.00
+
+(1 rows affected)
+Window 2 finished at 16:37:09
