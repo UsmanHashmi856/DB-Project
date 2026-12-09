@@ -1,0 +1,115 @@
+Test run on Microsoft SQL Server 2022 (Docker), 30 Nov 2026 16:36 UTC
+
+Script: 06_Triggers/triggers.sql
+
+Changed database context to 'SmartCarShowroomDB'.
+TriggerName TableName TriggerType
+----------- --------- -----------
+trg_ApprovalRequests_Audit Approval_Requests AFTER
+trg_AuditLogs_BlockChanges Audit_Logs INSTEAD OF
+trg_Bookings_AfterInsert Bookings AFTER
+trg_Bookings_AfterUpdate Bookings AFTER
+trg_Inquiries_ConsultantChange Inquiries AFTER
+trg_InventoryTransactions_AfterInsert Inventory_Transactions AFTER
+trg_Payments_AfterInsert Payments AFTER
+trg_Payments_BlockChanges Payments INSTEAD OF
+trg_Vehicles_AfterUpdate Vehicles AFTER
+
+(9 rows affected)
+
+Script: 06_Triggers/triggers_test.sql
+
+Changed database context to 'SmartCarShowroomDB'.
+Step VehicleID VehicleStatus
+---- --------- -------------
+Before 1 Available
+Step InquiryID InquiryStatus
+---- --------- -------------
+Before 26 New
+Step VehicleID VehicleStatus
+---- --------- -------------
+After 1 Reserved
+Step InquiryID InquiryStatus
+---- --------- -------------
+After 26 Booked
+TableName ActionType RecordID NewValues
+--------- ---------- -------- ---------
+Bookings INSERT 15 VehicleID=1; SalePrice=6900000.00; Discount=0.00; Status=Confirmed
+Step VehicleID VehicleStatus
+---- --------- -------------
+Before 5 Delivered
+Result ErrorNumber ErrorMessage
+------ ----------- ------------
+Blocked 50001 Error: this vehicle is already reserved, sold or delivered.
+Step BookingID BookingStatus VehicleStatus InquiryStatus
+---- --------- ------------- ------------- -------------
+Before 7 Confirmed Sold Booked
+Before 9 Confirmed Reserved Booked
+Step BookingID BookingStatus VehicleStatus InquiryStatus
+---- --------- ------------- ------------- -------------
+After 7 Completed Delivered Delivered
+After 9 Cancelled Available Lost
+Result ErrorNumber ErrorMessage
+------ ----------- ------------
+Blocked 50002 Error: a completed or cancelled booking cannot be changed.
+Step BookingID VehicleID VehicleStatus
+---- --------- --------- -------------
+Before 12 18 Reserved
+Step BookingID VehicleID VehicleStatus
+---- --------- --------- -------------
+After 12 18 Sold
+TableName ActionType RecordID UserID NewValues
+--------- ---------- -------- ------ ---------
+Payments INSERT 23 1 BookingID=12; Amount=4480000.00; Type=Remaining; Method=Bank Transfer
+Result ErrorNumber ErrorMessage
+------ ----------- ------------
+Blocked 50003 Error: payment is more than the remaining balance of the booking.
+Result ErrorNumber ErrorMessage
+------ ----------- ------------
+Blocked delete 50004 Error: payments cannot be edited or deleted. Record a refund instead.
+Result ErrorNumber ErrorMessage
+------ ----------- ------------
+Blocked update 50004 Error: payments cannot be edited or deleted. Record a refund instead.
+PaymentID Amount
+--------- ------
+1 2300000.00
+Step StockID Quantity
+---- ------- --------
+Before 1 40
+Before 2 6
+Step StockID Quantity
+---- ------- --------
+After 1 48
+After 2 5
+Step StockID Quantity
+---- ------- --------
+Before 1 40
+Result ErrorNumber ErrorMessage
+------ ----------- ------------
+Blocked 50005 Error: not enough parts in stock for this issue.
+Step StockID Quantity
+---- ------- --------
+After 1 40
+Step ConsultantID ConsultantStatus
+---- ------------ ----------------
+Before 3 Assigned
+Before 4 Assigned
+Step ConsultantID InquiryID ActivityType Notes
+---- ------------ --------- ------------ -----
+History 3 38 Assigned Lead assigned to consultant
+Step ConsultantID ConsultantStatus
+---- ------------ ----------------
+After 3 Busy
+After 4 Assigned
+TableName ActionType RecordID OldValues NewValues
+--------- ---------- -------- --------- ---------
+Vehicles UPDATE 3 Status=Available; BranchID=1; Cost=5430000.00; Price=5900000.00 Status=Available; BranchID=3; Cost=5430000.00; Price=5900000.00
+TableName ActionType RecordID OldValues NewValues
+--------- ---------- -------- --------- ---------
+Approval_Requests UPDATE 8 Status=Pending; Amount=120000.00 Status=Rejected; Amount=120000.00
+Result ErrorNumber ErrorMessage
+------ ----------- ------------
+Blocked delete 50009 Error: audit records cannot be changed or deleted.
+Result ErrorNumber ErrorMessage
+------ ----------- ------------
+Blocked update 50009 Error: audit records cannot be changed or deleted.
