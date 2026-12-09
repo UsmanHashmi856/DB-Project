@@ -1,0 +1,173 @@
+Test run on Microsoft SQL Server 2022 (Docker), 30 Nov 2026 16:37 UTC
+
+Script: 04_SQL/rbac.sql
+
+Changed database context to 'master'.
+Changed database context to 'SmartCarShowroomDB'.
+Test VehicleID Make ModelName SellingPrice
+---- --------- ---- --------- ------------
+app_sales: Available_Vehicles_View 4 Honda Civic 9400000.00
+app_sales: Available_Vehicles_View 6 Honda City 5600000.00
+app_sales: Available_Vehicles_View 7 Suzuki Alto 3200000.00
+Test Result ErrorMessage
+---- ------ ------------
+app_sales: SELECT Vehicles DENIED The SELECT permission was denied on the object 'Vehicles', database 'SmartCarShowroomDB', schema 'dbo'.
+Test Result ErrorMessage
+---- ------ ------------
+app_sales: SELECT Vehicle_Profit_View DENIED The SELECT permission was denied on the object 'Vehicle_Profit_View', database 'SmartCarShowroomDB', schema 'dbo'.
+Test Result ErrorMessage
+---- ------ ------------
+app_sales: SELECT Finance_Summary_View DENIED The SELECT permission was denied on the object 'Finance_Summary_View', database 'SmartCarShowroomDB', schema 'dbo'.
+Test Result FullName City
+---- ------ -------- ----
+app_sales: INSERT + UPDATE Customers ALLOWED RBAC Test Lahore
+Test Result ErrorMessage
+---- ------ ------------
+app_sales: DELETE Customers DENIED The DELETE permission was denied on the object 'Customers', database 'SmartCarShowroomDB', schema 'dbo'.
+Test Result BookingID
+---- ------ ---------
+app_sales: EXECUTE sp_CreateBooking ALLOWED 22
+Test Result ErrorMessage
+---- ------ ------------
+app_sales: EXECUTE sp_RecordPayment DENIED The EXECUTE permission was denied on the object 'sp_RecordPayment', database 'SmartCarShowroomDB', schema 'dbo'.
+Test BranchName YearNo MonthNo Income Expenses
+---- ---------- ------ ------- ------ --------
+app_finance: Finance_Summary_View Lahore Gulberg Showroom 2026 9 17540000.00 324000.00
+app_finance: Finance_Summary_View Islamabad Blue Area Showroom 2026 9 16900000.00 5200000.00
+app_finance: Finance_Summary_View Karachi Shahrah-e-Faisal Showroom 2026 9 11450000.00 251000.00
+Test Result ErrorMessage
+---- ------ ------------
+app_workshop: SELECT Finance_Summary_View DENIED The SELECT permission was denied on the object 'Finance_Summary_View', database 'SmartCarShowroomDB', schema 'dbo'.
+Test Result ErrorMessage
+---- ------ ------------
+app_inventory: UPDATE Part_Stock DENIED The UPDATE permission was denied on the object 'Part_Stock', database 'SmartCarShowroomDB', schema 'dbo'.
+Test AuditRows
+---- ---------
+app_admin: SELECT Audit_Logs 14
+Test Result ErrorMessage
+---- ------ ------------
+app_admin: DELETE Audit_Logs DENIED The DELETE permission was denied on the object 'Audit_Logs', database 'SmartCarShowroomDB', schema 'dbo'.
+UserID FullName Username PasswordHash IsActive RoleName BranchID BranchName ConsultantID
+------ -------- -------- ------------ -------- -------- -------- ---------- ------------
+1 System Administrator admin $2b$10$c4KLEl5H9RMDMKf0MdEBUe3QPPLoSQo8QMQ8RC/Jz.jTqhE2xuIZy 1 Administrator NULL NULL NULL
+Test Result ErrorMessage
+---- ------ ------------
+app_login: SELECT Users DENIED The SELECT permission was denied on the object 'Users', database 'SmartCarShowroomDB', schema 'dbo'.
+RoleName Permission State ObjectName
+-------- ---------- ----- ----------
+Admin_Role DELETE DENY Audit_Logs
+Admin_Role INSERT DENY Audit_Logs
+Admin_Role SELECT GRANT Audit_Logs
+Admin_Role UPDATE DENY Audit_Logs
+Admin_Role DELETE GRANT SCHEMA dbo
+Admin_Role EXECUTE GRANT SCHEMA dbo
+Admin_Role INSERT GRANT SCHEMA dbo
+Admin_Role SELECT GRANT SCHEMA dbo
+Admin_Role UPDATE GRANT SCHEMA dbo
+Finance_Role SELECT GRANT Approval_History
+Finance_Role SELECT GRANT Approval_Requests
+Finance_Role SELECT GRANT Approval_Workflow_View
+Finance_Role DELETE DENY Audit_Logs
+Finance_Role INSERT DENY Audit_Logs
+Finance_Role UPDATE DENY Audit_Logs
+Finance_Role SELECT GRANT Bookings
+Finance_Role SELECT GRANT Branches
+Finance_Role SELECT GRANT Customers
+Finance_Role INSERT GRANT Expenses
+Finance_Role SELECT GRANT Expenses
+Finance_Role SELECT GRANT Finance_Summary_View
+Finance_Role EXECUTE GRANT fn_BookingBalance
+Finance_Role SELECT GRANT Inquiries
+Finance_Role SELECT GRANT Invoices
+Finance_Role SELECT GRANT Payments
+Finance_Role SELECT GRANT Sales_Report_View
+Finance_Role EXECUTE GRANT sp_DeliverVehicle
+Finance_Role EXECUTE GRANT sp_ProcessApproval
+Finance_Role EXECUTE GRANT sp_RecordPayment
+Finance_Role EXECUTE GRANT sp_SubmitApproval
+Finance_Role SELECT GRANT Vehicle_Basic_View
+Finance_Role SELECT GRANT Vehicle_Profit_View
+Inventory_Role INSERT GRANT Accessories
+Inventory_Role SELECT GRANT Accessories
+Inventory_Role UPDATE GRANT Accessories
+Inventory_Role SELECT GRANT Approval_Requests
+Inventory_Role DELETE DENY Audit_Logs
+Inventory_Role INSERT DENY Audit_Logs
+Inventory_Role UPDATE DENY Audit_Logs
+Inventory_Role SELECT GRANT Available_Vehicles_View
+Inventory_Role SELECT GRANT Branch_Inventory_View
+Inventory_Role SELECT GRANT Branches
+Inventory_Role INSERT GRANT Car_Models
+Inventory_Role SELECT GRANT Car_Models
+Inventory_Role UPDATE GRANT Car_Models
+Inventory_Role SELECT DENY Finance_Summary_View
+Inventory_Role INSERT GRANT Inventory_Transactions
+Inventory_Role SELECT GRANT Inventory_Transactions
+Inventory_Role SELECT GRANT Low_Stock_Parts_View
+Inventory_Role INSERT GRANT Part_Stock
+Inventory_Role SELECT GRANT Part_Stock
+Inventory_Role UPDATE DENY Part_Stock
+Inventory_Role INSERT GRANT Parts
+Inventory_Role SELECT GRANT Parts
+Inventory_Role UPDATE GRANT Parts
+Inventory_Role EXECUTE GRANT sp_SubmitApproval
+Inventory_Role INSERT GRANT Vehicles
+Inventory_Role SELECT GRANT Vehicles
+Inventory_Role UPDATE GRANT Vehicles
+Login_Role DELETE DENY Audit_Logs
+Login_Role INSERT DENY Audit_Logs
+Login_Role UPDATE DENY Audit_Logs
+Login_Role EXECUTE GRANT sp_GetLoginUser
+Sales_Role SELECT GRANT Approval_Requests
+Sales_Role DELETE DENY Audit_Logs
+Sales_Role INSERT DENY Audit_Logs
+Sales_Role UPDATE DENY Audit_Logs
+Sales_Role SELECT GRANT Available_Vehicles_View
+Sales_Role SELECT GRANT Bookings
+Sales_Role SELECT DENY Branch_Inventory_View
+Sales_Role SELECT GRANT Branches
+Sales_Role SELECT GRANT Car_Models
+Sales_Role INSERT GRANT Consultant_Activities
+Sales_Role SELECT GRANT Consultant_Activities
+Sales_Role SELECT GRANT Consultant_Lead_View
+Sales_Role INSERT GRANT Customers
+Sales_Role SELECT GRANT Customers
+Sales_Role UPDATE GRANT Customers
+Sales_Role DELETE DENY Expenses
+Sales_Role INSERT DENY Expenses
+Sales_Role SELECT DENY Expenses
+Sales_Role UPDATE DENY Expenses
+Sales_Role SELECT DENY Finance_Summary_View
+Sales_Role EXECUTE GRANT fn_BookingBalance
+Sales_Role INSERT GRANT Inquiries
+Sales_Role SELECT GRANT Inquiries
+Sales_Role UPDATE GRANT Inquiries
+Sales_Role SELECT GRANT Sales_Report_View
+Sales_Role EXECUTE GRANT sp_CreateBooking
+Sales_Role EXECUTE GRANT sp_SubmitApproval
+Sales_Role INSERT GRANT Test_Drives
+Sales_Role SELECT GRANT Test_Drives
+Sales_Role UPDATE GRANT Test_Drives
+Sales_Role SELECT GRANT Vehicle_Basic_View
+Sales_Role SELECT DENY Vehicle_Profit_View
+Sales_Role SELECT DENY Vehicles
+Workshop_Role SELECT GRANT Approval_Requests
+Workshop_Role DELETE DENY Audit_Logs
+Workshop_Role INSERT DENY Audit_Logs
+Workshop_Role UPDATE DENY Audit_Logs
+Workshop_Role SELECT GRANT Customers
+Workshop_Role SELECT DENY Finance_Summary_View
+Workshop_Role SELECT GRANT Inventory_Transactions
+Workshop_Role SELECT GRANT Low_Stock_Parts_View
+Workshop_Role SELECT GRANT Part_Stock
+Workshop_Role SELECT GRANT Parts
+Workshop_Role INSERT GRANT Service_Jobs
+Workshop_Role SELECT GRANT Service_Jobs
+Workshop_Role UPDATE GRANT Service_Jobs
+Workshop_Role EXECUTE GRANT sp_CompleteServiceJob
+Workshop_Role EXECUTE GRANT sp_IssueParts
+Workshop_Role EXECUTE GRANT sp_SubmitApproval
+Workshop_Role SELECT GRANT Vehicle_Basic_View
+Workshop_Role SELECT DENY Vehicle_Profit_View
+Workshop_Role SELECT GRANT Workshop_Job_View
+Workshop_Role SELECT GRANT Workshops

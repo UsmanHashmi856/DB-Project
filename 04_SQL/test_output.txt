@@ -1,1 +1,691 @@
+Test run on Microsoft SQL Server 2022 (Docker), 30 Nov 2026 16:36 UTC
 
+Script: 04_SQL/ddl.sql
+
+Changed database context to 'master'.
+Changed database context to 'SmartCarShowroomDB'.
+TABLE_NAME
+----------
+Accessories
+Approval_History
+Approval_Requests
+Audit_Logs
+Bookings
+Branches
+Car_Models
+Consultant_Activities
+Customers
+Expenses
+Inquiries
+Inventory_Transactions
+Invoices
+Part_Stock
+Parts
+Payments
+Roles
+Sales_Consultants
+Service_Jobs
+Test_Drives
+Users
+Vehicles
+Workshops
+
+(23 rows affected)
+
+Script: 04_SQL/dml.sql
+
+Changed database context to 'SmartCarShowroomDB'.
+
+(5 rows affected)
+
+(5 rows affected)
+
+(15 rows affected)
+
+(8 rows affected)
+
+(14 rows affected)
+
+(40 rows affected)
+
+(30 rows affected)
+
+(36 rows affected)
+
+(114 rows affected)
+
+(23 rows affected)
+
+(13 rows affected)
+
+(22 rows affected)
+
+(21 rows affected)
+
+(39 rows affected)
+
+(15 rows affected)
+
+(5 rows affected)
+
+(67 rows affected)
+
+(5 rows affected)
+
+(14 rows affected)
+
+(76 rows affected)
+
+(8 rows affected)
+
+(13 rows affected)
+TableName TotalRows
+--------- ---------
+Roles 5
+Branches 5
+Users 15
+Sales_Consultants 8
+Customers 30
+Car_Models 14
+Vehicles 40
+Inquiries 36
+Consultant_Activities 114
+Test_Drives 23
+Bookings 13
+Payments 22
+Invoices 21
+Expenses 39
+Parts 15
+Accessories 5
+Part_Stock 67
+Workshops 5
+Service_Jobs 14
+Inventory_Transactions 76
+Approval_Requests 8
+Approval_History 13
+Audit_Logs 0
+
+(23 rows affected)
+
+Script: 04_SQL/queries.sql
+
+Changed database context to 'SmartCarShowroomDB'.
+
+(1 rows affected)
+CustomerID FullName CNIC Phone City
+---------- -------- ---- ----- ----
+31 Test CRUD Customer 42101-9876543-1 0312-9998887 Karachi
+
+(1 rows affected)
+
+(1 rows affected)
+CustomerID FullName Phone Address
+---------- -------- ----- -------
+31 Test CRUD Customer 0312-1112223 House 9, Street 4, Karachi
+
+(1 rows affected)
+
+(1 rows affected)
+RowsLeft
+--------
+0
+
+(1 rows affected)
+CustomerID FullName Phone City
+---------- -------- ----- ----
+2 Sara Khan 0300-1271828 Islamabad
+11 Tahir Mahmood 0300-3718280 Lahore
+19 Shahzaib Khan 0301-5892904 Rawalpindi
+29 Arslan Zafar 0300-8611184 Rawalpindi
+
+(4 rows affected)
+
+(0 rows affected)
+Test ErrorMessage
+---- ------------
+Duplicate VIN rejected Violation of UNIQUE KEY constraint 'UQ_Vehicles_VIN'. Cannot insert duplicate key in object 'dbo.Vehicles'. The duplicate key value is (MR0CO358403967001).
+
+(1 rows affected)
+
+(0 rows affected)
+Test ErrorMessage
+---- ------------
+Duplicate CNIC rejected Violation of UNIQUE KEY constraint 'UQ_Customers_CNIC'. Cannot insert duplicate key in object 'dbo.Customers'. The duplicate key value is (35000-1000000-0).
+
+(1 rows affected)
+
+(0 rows affected)
+Test ErrorMessage
+---- ------------
+Wrong CNIC format rejected The INSERT statement conflicted with the CHECK constraint "CK_Customers_CNIC". The conflict occurred in database "SmartCarShowroomDB", table "dbo.Customers", column 'CNIC'.
+
+(1 rows affected)
+
+(0 rows affected)
+Test ErrorMessage
+---- ------------
+Negative stock rejected The UPDATE statement conflicted with the CHECK constraint "CK_PartStock_Quantity". The conflict occurred in database "SmartCarShowroomDB", table "dbo.Part_Stock", column 'Quantity'.
+
+(1 rows affected)
+
+(0 rows affected)
+Test ErrorMessage
+---- ------------
+Invalid status rejected The UPDATE statement conflicted with the CHECK constraint "CK_Vehicles_Status". The conflict occurred in database "SmartCarShowroomDB", table "dbo.Vehicles", column 'VehicleStatus'.
+
+(1 rows affected)
+
+(0 rows affected)
+Test ErrorMessage
+---- ------------
+Double booking rejected Cannot insert duplicate key row in object 'dbo.Bookings' with unique index 'UX_Bookings_ActiveVehicle'. The duplicate key value is (12).
+
+(1 rows affected)
+
+(0 rows affected)
+Test ErrorMessage
+---- ------------
+Invalid discount rejected The UPDATE statement conflicted with the CHECK constraint "CK_Bookings_Discount". The conflict occurred in database "SmartCarShowroomDB", table "dbo.Bookings".
+
+(1 rows affected)
+
+(0 rows affected)
+Test ErrorMessage
+---- ------------
+Missing customer rejected The INSERT statement conflicted with the FOREIGN KEY constraint "FK_Inquiries_Customers". The conflict occurred in database "SmartCarShowroomDB", table "dbo.Customers", column 'CustomerID'.
+
+(1 rows affected)
+InquiryID Customer BranchName CarModel Consultant InquiryType Priority InquiryStatus InquiryDate
+--------- -------- ---------- -------- ---------- ----------- -------- ------------- -----------
+7 Hassan Mirza Islamabad Blue Area Showroom Toyota Yaris Bilal Ahmed Test Drive Hot Booked 2026-09-14 11:00:00.000
+8 Iqra Shahid Karachi Shahrah-e-Faisal Showroom Honda City Fatima Noor Purchase Hot Booked 2026-09-17 10:30:00.000
+9 Omer Farooq Rawalpindi Saddar Showroom Suzuki Cultus Zain Abbas Purchase Hot Booked 2026-09-18 11:30:00.000
+10 Mehwish Anwar Faisalabad Canal Road Showroom Toyota Corolla Maryam Javed Purchase Hot Booked 2026-09-20 13:45:00.000
+11 Tahir Mahmood Lahore Gulberg Showroom Toyota Corolla Hamza Tariq Purchase Hot Booked 2026-09-21 09:30:00.000
+12 Amna Riaz Islamabad Blue Area Showroom Honda City Sana Iqbal Trade-In Hot Booked 2026-09-25 18:30:00.000
+13 Junaid Akram Karachi Shahrah-e-Faisal Showroom Toyota Hilux Fatima Noor Test Drive Hot Negotiation 2026-09-27 18:00:00.000
+14 Sadia Batool Rawalpindi Saddar Showroom KIA Picanto Zain Abbas Purchase Hot Negotiation 2026-09-27 18:45:00.000
+15 Kamran Haider Faisalabad Canal Road Showroom Suzuki Swift Maryam Javed Test Drive Hot Negotiation 2026-10-01 13:45:00.000
+16 Noor Fatima Lahore Gulberg Showroom Toyota Corolla Ayesha Malik Test Drive Hot Negotiation 2026-10-03 15:00:00.000
+18 Hira Asghar Karachi Shahrah-e-Faisal Showroom Toyota Hilux Usman Shah Test Drive Hot Test Drive 2026-10-05 17:30:00.000
+19 Shahzaib Khan Rawalpindi Saddar Showroom KIA Picanto Zain Abbas Test Drive Hot Test Drive 2026-10-07 11:00:00.000
+24 Mahnoor Tariq Rawalpindi Saddar Showroom Suzuki Alto Zain Abbas Purchase Hot Contacted 2026-10-18 14:15:00.000
+25 Saqib Rehman Faisalabad Canal Road Showroom Suzuki Swift NULL Purchase Hot New 2026-10-20 17:30:00.000
+17 Waqas Ahmad Islamabad Blue Area Showroom Honda HR-V Sana Iqbal Test Drive Warm Test Drive 2026-10-05 10:30:00.000
+22 Kiran Yousaf Islamabad Blue Area Showroom Honda City Bilal Ahmed Trade-In Warm Contacted 2026-10-13 11:15:00.000
+26 Laiba Imtiaz Lahore Gulberg Showroom Honda City Hamza Tariq Trade-In Warm New 2026-10-22 09:15:00.000
+27 Danish Ali Islamabad Blue Area Showroom Honda Civic NULL Purchase Warm New 2026-10-25 13:30:00.000
+28 Fiza Kamal Karachi Shahrah-e-Faisal Showroom Suzuki Alto Fatima Noor Purchase Warm New 2026-10-26 16:45:00.000
+29 Arslan Zafar Rawalpindi Saddar Showroom KIA Picanto NULL Purchase Warm New 2026-10-28 11:45:00.000
+33 Ali Raza Lahore Gulberg Showroom NULL Ayesha Malik Service Appointment Warm Contacted 2026-11-10 11:00:00.000
+34 Ahmed Nawaz Karachi Shahrah-e-Faisal Showroom NULL Fatima Noor Service Appointment Warm Contacted 2026-11-13 11:00:00.000
+35 Iqra Shahid Karachi Shahrah-e-Faisal Showroom NULL NULL Service Appointment Warm New 2026-11-16 11:00:00.000
+36 Amna Riaz Islamabad Blue Area Showroom NULL NULL Service Appointment Warm New 2026-11-19 11:00:00.000
+20 Areeba Naveed Faisalabad Canal Road Showroom Honda City Maryam Javed Test Drive Cold Test Drive 2026-10-11 14:30:00.000
+21 Fahad Butt Lahore Gulberg Showroom Honda Civic Ayesha Malik Purchase Cold Contacted 2026-10-12 15:45:00.000
+23 Adnan Sheikh Karachi Shahrah-e-Faisal Showroom Suzuki Cultus Usman Shah Test Drive Cold Contacted 2026-10-15 12:00:00.000
+
+(27 rows affected)
+InquiryID FullName Phone BranchID InquiryDate
+--------- -------- ----- -------- -----------
+25 Saqib Rehman 0303-7523872 5 2026-10-20 17:30:00.000
+27 Danish Ali 0303-8067528 2 2026-10-25 13:30:00.000
+29 Arslan Zafar 0300-8611184 4 2026-10-28 11:45:00.000
+35 Iqra Shahid 0303-2902796 3 2026-11-16 11:00:00.000
+36 Amna Riaz 0301-3990108 2 2026-11-19 11:00:00.000
+
+(5 rows affected)
+InquiryStatus TotalInquiries
+------------- --------------
+New 7
+Booked 6
+Contacted 6
+Delivered 6
+Test Drive 4
+Negotiation 4
+Lost 3
+
+(7 rows affected)
+
+(1 rows affected)
+InquiryID InquiryStatus
+--------- -------------
+26 Contacted
+
+(1 rows affected)
+
+(1 rows affected)
+InquiryID Consultant ActivityType ActivityDate Notes
+--------- ---------- ------------ ------------ -----
+10 Maryam Javed Assigned 2026-09-20 14:33:00.000 Lead assigned to consultant
+10 Maryam Javed Call 2026-09-21 15:33:00.000 First call to customer
+10 Maryam Javed Test Drive 2026-09-22 16:33:00.000 Test drive done
+10 Maryam Javed Negotiation 2026-09-23 21:33:00.000 Discussed final price
+10 Maryam Javed Closed 2026-09-25 13:33:00.000 Lead closed
+
+(5 rows affected)
+InquiryID InquiryDate FirstContact ResponseHours
+--------- ----------- ------------ -------------
+30 2026-10-29 11:00:00.000 2026-10-31 04:02:00.000 41
+8 2026-09-17 10:30:00.000 2026-09-19 01:54:00.000 39
+1 2026-09-01 14:15:00.000 2026-09-03 04:02:00.000 38
+14 2026-09-27 18:45:00.000 2026-09-29 08:23:00.000 38
+20 2026-10-11 14:30:00.000 2026-10-13 03:59:00.000 37
+34 2026-11-13 11:00:00.000 2026-11-14 23:18:00.000 36
+4 2026-09-07 16:30:00.000 2026-09-09 03:50:00.000 35
+12 2026-09-25 18:30:00.000 2026-09-27 01:06:00.000 31
+17 2026-10-05 10:30:00.000 2026-10-06 15:41:00.000 29
+18 2026-10-05 17:30:00.000 2026-10-06 19:00:00.000 26
+5 2026-09-09 14:15:00.000 2026-09-10 16:06:00.000 26
+10 2026-09-20 13:45:00.000 2026-09-21 15:33:00.000 26
+21 2026-10-12 15:45:00.000 2026-10-13 17:59:00.000 26
+31 2026-11-02 10:00:00.000 2026-11-03 11:21:00.000 25
+9 2026-09-18 11:30:00.000 2026-09-19 11:41:00.000 24
+2 2026-09-04 16:15:00.000 2026-09-05 15:48:00.000 23
+16 2026-10-03 15:00:00.000 2026-10-04 12:54:00.000 21
+13 2026-09-27 18:00:00.000 2026-09-28 15:00:00.000 21
+3 2026-09-07 17:30:00.000 2026-09-08 13:38:00.000 20
+24 2026-10-18 14:15:00.000 2026-10-19 10:36:00.000 20
+11 2026-09-21 09:30:00.000 2026-09-22 02:38:00.000 17
+7 2026-09-14 11:00:00.000 2026-09-15 04:53:00.000 17
+33 2026-11-10 11:00:00.000 2026-11-11 03:22:00.000 16
+23 2026-10-15 12:00:00.000 2026-10-16 03:11:00.000 15
+15 2026-10-01 13:45:00.000 2026-10-02 02:47:00.000 13
+32 2026-11-03 17:15:00.000 2026-11-04 04:03:00.000 11
+19 2026-10-07 11:00:00.000 2026-10-07 21:03:00.000 10
+6 2026-09-12 18:30:00.000 2026-09-13 02:00:00.000 8
+22 2026-10-13 11:15:00.000 2026-10-13 18:17:00.000 7
+
+(29 rows affected)
+ConsultantID FullName BranchName Specialization ConsultantStatus ActiveLeads
+------------ -------- ---------- -------------- ---------------- -----------
+8 Maryam Javed Faisalabad Canal Road Showroom New Cars Assigned 3
+3 Bilal Ahmed Islamabad Blue Area Showroom New Cars Assigned 2
+4 Sana Iqbal Islamabad Blue Area Showroom Used Cars Assigned 2
+5 Usman Shah Karachi Shahrah-e-Faisal Showroom New Cars Assigned 2
+6 Fatima Noor Karachi Shahrah-e-Faisal Showroom Commercial Vehicles Busy 4
+1 Hamza Tariq Lahore Gulberg Showroom New Cars Assigned 2
+2 Ayesha Malik Lahore Gulberg Showroom Car Financing Assigned 3
+7 Zain Abbas Rawalpindi Saddar Showroom Used Cars Busy 4
+
+(8 rows affected)
+Consultant CarsSold SalesValue
+---------- -------- ----------
+Sana Iqbal 2 17100000.00
+Hamza Tariq 2 14035000.00
+Maryam Javed 2 10100000.00
+Zain Abbas 2 9850000.00
+Ayesha Malik 1 9375000.00
+Usman Shah 1 5875000.00
+Fatima Noor 1 5575000.00
+Bilal Ahmed 1 5400000.00
+
+(8 rows affected)
+VehicleID Make ModelName Variant Colour ManufactureYear VIN SellingPrice
+--------- ---- --------- ------- ------ --------------- --- ------------
+6 Honda City Aspire 1.5 Graphite Grey 2026 MRHCI356515336977 5600000.00
+4 Honda Civic Oriel 1.5 Turbo Super White 2026 MRHCI273887493642 9400000.00
+9 KIA Sportage Alpha Burgundy Red 2026 KNASP166583545987 9000000.00
+7 Suzuki Alto VXL AGS Crystal Pearl 2026 MA3AL425774892768 3200000.00
+8 Suzuki Cultus VXL Crystal Pearl 2026 MA3CU386767897049 4100000.00
+1 Toyota Corolla Altis 1.6 Crystal Pearl 2026 MR0CO358403967001 6900000.00
+3 Toyota Corolla GLi 1.3 Burgundy Red 2026 MR0CO640429788277 5900000.00
+10 Toyota Fortuner Legender 2.8 Graphite Grey 2026 MR0FO037096943133 17500000.00
+
+(8 rows affected)
+BranchName VehicleStatus TotalVehicles
+---------- ------------- -------------
+Faisalabad Canal Road Showroom Available 2
+Faisalabad Canal Road Showroom Delivered 1
+Faisalabad Canal Road Showroom Reserved 1
+Islamabad Blue Area Showroom Available 6
+Islamabad Blue Area Showroom Delivered 1
+Islamabad Blue Area Showroom Reserved 1
+Islamabad Blue Area Showroom Sold 1
+Karachi Shahrah-e-Faisal Showroom Available 8
+Karachi Shahrah-e-Faisal Showroom Delivered 1
+Karachi Shahrah-e-Faisal Showroom Sold 1
+Lahore Gulberg Showroom Available 8
+Lahore Gulberg Showroom Delivered 2
+Lahore Gulberg Showroom Reserved 1
+Rawalpindi Saddar Showroom Available 4
+Rawalpindi Saddar Showroom Delivered 1
+Rawalpindi Saddar Showroom Reserved 1
+
+(16 rows affected)
+VehicleID CarModel BranchName StockInDate DaysInStock
+--------- -------- ---------- ----------- -----------
+36 Suzuki Swift Faisalabad Canal Road Showroom 2026-06-01 182
+4 Honda Civic Lahore Gulberg Showroom 2026-06-10 173
+16 KIA Picanto Islamabad Blue Area Showroom 2026-06-15 168
+29 Honda City Rawalpindi Saddar Showroom 2026-06-18 165
+40 Toyota Corolla Karachi Shahrah-e-Faisal Showroom 2026-06-18 165
+15 Suzuki Swift Islamabad Blue Area Showroom 2026-06-20 163
+14 Honda HR-V Islamabad Blue Area Showroom 2026-07-02 151
+34 Honda City Faisalabad Canal Road Showroom 2026-07-17 136
+26 KIA Sportage Karachi Shahrah-e-Faisal Showroom 2026-08-04 118
+30 Suzuki Alto Rawalpindi Saddar Showroom 2026-08-05 117
+21 Toyota Fortuner Karachi Shahrah-e-Faisal Showroom 2026-08-07 115
+8 Suzuki Cultus Lahore Gulberg Showroom 2026-08-10 112
+23 Suzuki Alto Karachi Shahrah-e-Faisal Showroom 2026-08-11 111
+6 Honda City Lahore Gulberg Showroom 2026-08-12 110
+10 Toyota Fortuner Lahore Gulberg Showroom 2026-08-15 107
+27 Suzuki Cultus Karachi Shahrah-e-Faisal Showroom 2026-09-01 90
+19 Toyota Corolla Karachi Shahrah-e-Faisal Showroom 2026-09-07 84
+13 Honda Civic Islamabad Blue Area Showroom 2026-09-17 74
+3 Toyota Corolla Lahore Gulberg Showroom 2026-09-19 72
+24 Suzuki Swift Karachi Shahrah-e-Faisal Showroom 2026-10-09 52
+11 Toyota Corolla Islamabad Blue Area Showroom 2026-10-16 45
+32 KIA Picanto Rawalpindi Saddar Showroom 2026-10-17 44
+38 Honda City Islamabad Blue Area Showroom 2026-10-17 44
+39 Suzuki Cultus Rawalpindi Saddar Showroom 2026-11-03 27
+7 Suzuki Alto Lahore Gulberg Showroom 2026-11-03 27
+1 Toyota Corolla Lahore Gulberg Showroom 2026-11-04 26
+25 Toyota Hilux Karachi Shahrah-e-Faisal Showroom 2026-11-16 14
+9 KIA Sportage Lahore Gulberg Showroom 2026-11-19 11
+
+(28 rows affected)
+VehicleID Make ModelName Colour VehicleStatus BranchID
+--------- ---- --------- ------ ------------- --------
+4 Honda Civic Super White Available 1
+6 Honda City Graphite Grey Available 1
+13 Honda Civic Crystal Pearl Available 2
+14 Honda HR-V Silver Metallic Available 2
+18 Honda City Crystal Pearl Reserved 2
+29 Honda City Crystal Pearl Available 4
+34 Honda City Urban Titanium Available 5
+38 Honda City Silver Metallic Available 2
+
+(8 rows affected)
+
+(1 rows affected)
+
+(1 rows affected)
+VehicleID VIN Colour VehicleStatus
+--------- --- ------ -------------
+42 MA3ALTEST00000001 Silver Metallic Available
+
+(1 rows affected)
+
+(1 rows affected)
+BookingID Customer CarModel VIN SalePrice DiscountAmount NetPrice Paid Balance BookingStatus
+--------- -------- -------- --- --------- -------------- -------- ---- ------- -------------
+1 Ali Raza Honda Civic MRHCI120882145709 9400000.00 25000.00 9375000.00 9375000.00 .00 Completed
+2 Sara Khan Hyundai Tucson KMHTU528292185567 11500000.00 .00 11500000.00 11500000.00 .00 Completed
+3 Ahmed Nawaz Toyota Corolla MR0CO921797394069 5900000.00 25000.00 5875000.00 5875000.00 .00 Completed
+4 Zainab Ali Toyota Corolla MR0CO010395861254 5900000.00 .00 5900000.00 5900000.00 .00 Completed
+5 Muhammad Asif Suzuki Alto MA3AL228214007304 3200000.00 .00 3200000.00 3200000.00 .00 Completed
+6 Rabia Siddiqui Honda Civic MRHCI531883141906 7160000.00 25000.00 7135000.00 7135000.00 .00 Completed
+7 Hassan Mirza Toyota Yaris MR0YA138278755809 5400000.00 .00 5400000.00 5400000.00 .00 Confirmed
+8 Iqra Shahid Honda City MRHCI771326377552 5600000.00 25000.00 5575000.00 5575000.00 .00 Confirmed
+9 Omer Farooq Suzuki Cultus MA3CU353619421573 4100000.00 150000.00 3950000.00 590000.00 3360000.00 Confirmed
+10 Mehwish Anwar Toyota Corolla MR0CO101442774963 6900000.00 .00 6900000.00 1030000.00 5870000.00 Confirmed
+11 Tahir Mahmood Toyota Corolla MR0CO258610401483 6900000.00 .00 6900000.00 1030000.00 5870000.00 Confirmed
+12 Amna Riaz Honda City MRHCI746166329431 5600000.00 .00 5600000.00 1120000.00 4480000.00 Confirmed
+13 Bushra Hameed Suzuki Swift MA3SW925048689568 4600000.00 25000.00 4575000.00 .00 .00 Cancelled
+
+(13 rows affected)
+BookingID BookingDate DeliveryDate DaysToDeliver
+--------- ----------- ------------ -------------
+1 2026-09-11 16:15:00.000 2026-09-22 11
+2 2026-09-10 18:15:00.000 2026-09-19 9
+3 2026-09-15 19:30:00.000 2026-09-26 11
+4 2026-09-15 18:30:00.000 2026-09-28 13
+5 2026-09-16 16:15:00.000 2026-09-30 14
+6 2026-09-21 20:30:00.000 2026-09-30 9
+
+(6 rows affected)
+VIN CarModel ReservedFor BookingDate
+--- -------- ----------- -----------
+MA3CU353619421573 Suzuki Cultus Omer Farooq 2026-09-28 13:30:00.000
+MR0CO101442774963 Toyota Corolla Mehwish Anwar 2026-09-27 15:45:00.000
+MR0CO258610401483 Toyota Corolla Tahir Mahmood 2026-09-27 11:30:00.000
+MRHCI746166329431 Honda City Amna Riaz 2026-10-03 20:30:00.000
+
+(4 rows affected)
+BranchName PartNumber PartName Category Quantity ReorderLevel
+---------- ---------- -------- -------- -------- ------------
+Rawalpindi Saddar Showroom TY-OF-1001 Oil Filter (Toyota) Spare Part 3 5
+Rawalpindi Saddar Showroom GN-EO-0001 Engine Oil 5W-30 (4 Litre) Spare Part 3 5
+Rawalpindi Saddar Showroom GN-BT-0003 Battery 12V 55Ah Spare Part 4 5
+Islamabad Blue Area Showroom GN-EO-0001 Engine Oil 5W-30 (4 Litre) Spare Part 4 5
+
+(4 rows affected)
+PartName AccessoryType WarrantyMonths BranchName Quantity
+-------- ------------- -------------- ---------- --------
+17 inch Alloy Rims (Set of 4) Alloy Rims 12 Islamabad Blue Area Showroom 10
+17 inch Alloy Rims (Set of 4) Alloy Rims 12 Karachi Shahrah-e-Faisal Showroom 10
+17 inch Alloy Rims (Set of 4) Alloy Rims 12 Lahore Gulberg Showroom 30
+7D Floor Mats Floor Mats 6 Faisalabad Canal Road Showroom 10
+7D Floor Mats Floor Mats 6 Islamabad Blue Area Showroom 20
+7D Floor Mats Floor Mats 6 Karachi Shahrah-e-Faisal Showroom 20
+7D Floor Mats Floor Mats 6 Lahore Gulberg Showroom 10
+7D Floor Mats Floor Mats 6 Rawalpindi Saddar Showroom 10
+Dual Dash Cam with GPS Dash Cam 12 Faisalabad Canal Road Showroom 25
+Dual Dash Cam with GPS Dash Cam 12 Islamabad Blue Area Showroom 25
+Dual Dash Cam with GPS Dash Cam 12 Karachi Shahrah-e-Faisal Showroom 30
+Dual Dash Cam with GPS Dash Cam 12 Lahore Gulberg Showroom 30
+Dual Dash Cam with GPS Dash Cam 12 Rawalpindi Saddar Showroom 10
+Leather Seat Covers Seat Covers 6 Islamabad Blue Area Showroom 30
+Leather Seat Covers Seat Covers 6 Karachi Shahrah-e-Faisal Showroom 25
+Leather Seat Covers Seat Covers 6 Lahore Gulberg Showroom 40
+Mud Flaps Set Other 0 Faisalabad Canal Road Showroom 15
+Mud Flaps Set Other 0 Islamabad Blue Area Showroom 25
+Mud Flaps Set Other 0 Karachi Shahrah-e-Faisal Showroom 30
+Mud Flaps Set Other 0 Lahore Gulberg Showroom 30
+Mud Flaps Set Other 0 Rawalpindi Saddar Showroom 10
+
+(21 rows affected)
+BranchName Procured Issued
+---------- -------- ------
+Faisalabad Canal Road Showroom 195 2
+Islamabad Blue Area Showroom 286 1
+Karachi Shahrah-e-Faisal Showroom 365 7
+Lahore Gulberg Showroom 425 0
+Rawalpindi Saddar Showroom 187 2
+
+(5 rows affected)
+WorkshopName City BayCapacity ActiveJobs FreeBays
+------------ ---- ----------- ---------- --------
+Saddar Service Centre Rawalpindi 4 1 3
+Canal Road Service Centre Faisalabad 4 1 3
+Blue Area Service Centre Islamabad 6 2 4
+Gulberg Service Centre Lahore 8 1 7
+Karachi Main Service Centre Karachi 10 0 10
+
+(5 rows affected)
+ServiceJobID Customer Vehicle JobDescription JobPriority JobStatus DueDate
+------------ -------- ------- -------------- ----------- --------- -------
+7 Shahzaib Khan ICT-23-1188 1000 km first free service Urgent In Progress 2026-10-22
+8 Hassan Mirza KHI-21-6655 AC not cooling, check and service Urgent In Progress 2026-10-25
+9 Mehwish Anwar LEA-21-4532 AC not cooling, check and service Normal In Progress 2026-10-30
+10 Ali Raza ICT-22-8812 1000 km first free service Urgent Assigned 2026-10-31
+11 Amna Riaz BKR-19-3321 Periodic maintenance and oil change Urgent Assigned 2026-11-02
+12 Junaid Akram RIL-23-1044 AC not cooling, check and service Normal Pending 2026-11-08
+13 Iqra Shahid FDA-20-7781 Periodic maintenance and oil change Normal Pending 2026-11-11
+
+(7 rows affected)
+ServiceJobID PartName Quantity PartsCost
+------------ -------- -------- ---------
+3 Oil Filter (Toyota) 1 1450.00
+3 Engine Oil 5W-30 (4 Litre) 4 46000.00
+5 Oil Filter (Toyota) 1 1450.00
+5 Engine Oil 5W-30 (4 Litre) 1 11500.00
+6 Oil Filter (Toyota) 1 1450.00
+6 Engine Oil 5W-30 (4 Litre) 1 11500.00
+7 Oil Filter (Toyota) 1 1450.00
+7 Engine Oil 5W-30 (4 Litre) 1 11500.00
+8 Cabin AC Filter (Toyota) 1 2200.00
+
+(9 rows affected)
+JobStatus JobPriority TotalJobs TotalCharges
+--------- ----------- --------- ------------
+Assigned Urgent 2 37500.00
+Cancelled Normal 1 .00
+Completed Normal 2 24000.00
+Completed Urgent 2 24000.00
+Completed Warranty 2 .00
+In Progress Normal 1 22000.00
+In Progress Urgent 2 24000.00
+Pending Normal 2 28500.00
+
+(8 rows affected)
+PaymentID InvoiceNumber BookingID Amount PaymentType PaymentMethod PaymentDate
+--------- ------------- --------- ------ ----------- ------------- -----------
+1 INV-2026-0001 2 2300000.00 Advance Bank Transfer 2026-09-10 21:15:00.000
+2 INV-2026-0002 1 1870000.00 Advance Bank Transfer 2026-09-11 19:15:00.000
+3 INV-2026-0003 2 9200000.00 Remaining Installments 2026-09-15 18:15:00.000
+4 INV-2026-0004 4 590000.00 Advance Bank Transfer 2026-09-15 21:30:00.000
+5 INV-2026-0005 3 1170000.00 Advance Cash 2026-09-15 22:30:00.000
+6 INV-2026-0006 1 7505000.00 Remaining Bank Transfer 2026-09-16 16:15:00.000
+7 INV-2026-0007 5 320000.00 Advance Cash 2026-09-16 19:15:00.000
+8 INV-2026-0008 4 5310000.00 Remaining Bank Leasing 2026-09-20 18:30:00.000
+9 INV-2026-0009 3 4705000.00 Remaining Bank Transfer 2026-09-20 19:30:00.000
+10 INV-2026-0010 5 2880000.00 Remaining Installments 2026-09-21 16:15:00.000
+11 INV-2026-0011 6 1420000.00 Advance Cash 2026-09-21 23:30:00.000
+12 INV-2026-0012 8 830000.00 Advance Bank Transfer 2026-09-24 15:30:00.000
+13 INV-2026-0013 7 1080000.00 Advance Bank Transfer 2026-09-24 16:00:00.000
+14 INV-2026-0014 6 5715000.00 Remaining Bank Leasing 2026-09-26 20:30:00.000
+15 INV-2026-0015 11 1030000.00 Advance Cash 2026-09-27 14:30:00.000
+16 INV-2026-0016 10 1030000.00 Advance Bank Transfer 2026-09-27 18:45:00.000
+17 INV-2026-0017 9 590000.00 Advance Bank Transfer 2026-09-28 16:30:00.000
+18 INV-2026-0018 8 4745000.00 Remaining Installments 2026-09-29 12:30:00.000
+19 INV-2026-0019 7 4320000.00 Remaining Bank Leasing 2026-09-29 13:00:00.000
+20 INV-2026-0020 12 1120000.00 Advance Bank Transfer 2026-10-03 23:30:00.000
+21 INV-2026-0021 13 450000.00 Advance Cash 2026-11-06 16:00:00.000
+22 NULL 13 450000.00 Refund Bank Transfer 2026-11-15 13:00:00.000
+
+(22 rows affected)
+PaymentMethod Payments TotalAmount
+------------- -------- -----------
+Bank Leasing 3 15345000.00
+Bank Transfer 10 21620000.00
+Cash 5 4390000.00
+Installments 3 16825000.00
+
+(4 rows affected)
+SaleYear SaleMonth Income
+-------- --------- ------
+2026 9 56610000.00
+2026 10 1120000.00
+2026 11 450000.00
+
+(3 rows affected)
+BranchName Category TotalExpense
+---------- -------- ------------
+Faisalabad Canal Road Showroom Procurement 8853000.00
+Faisalabad Canal Road Showroom Transport 151000.00
+Faisalabad Canal Road Showroom Utilities 112000.00
+Faisalabad Canal Road Showroom Workshop 36000.00
+Faisalabad Canal Road Showroom Commission 32000.00
+Islamabad Blue Area Showroom Procurement 12335000.00
+Islamabad Blue Area Showroom Workshop 194000.00
+Islamabad Blue Area Showroom Transport 193000.00
+Islamabad Blue Area Showroom Utilities 77000.00
+Karachi Shahrah-e-Faisal Showroom Procurement 5496000.00
+Karachi Shahrah-e-Faisal Showroom Transport 365000.00
+Karachi Shahrah-e-Faisal Showroom Workshop 281000.00
+Karachi Shahrah-e-Faisal Showroom Utilities 110000.00
+Karachi Shahrah-e-Faisal Showroom Commission 50000.00
+Lahore Gulberg Showroom Procurement 9136000.00
+Lahore Gulberg Showroom Transport 249000.00
+Lahore Gulberg Showroom Workshop 147000.00
+Lahore Gulberg Showroom Commission 134000.00
+Lahore Gulberg Showroom Utilities 129000.00
+Rawalpindi Saddar Showroom Transport 278000.00
+Rawalpindi Saddar Showroom Workshop 256000.00
+Rawalpindi Saddar Showroom Utilities 139000.00
+
+(22 rows affected)
+BranchName MonthlyBudget SpentThisMonth Remaining
+---------- ------------- -------------- ---------
+Lahore Gulberg Showroom 25000000.00 3566000.00 21434000.00
+Islamabad Blue Area Showroom 22000000.00 4059000.00 17941000.00
+Karachi Shahrah-e-Faisal Showroom 28000000.00 394000.00 27606000.00
+Rawalpindi Saddar Showroom 15000000.00 185000.00 14815000.00
+Faisalabad Canal Road Showroom 12000000.00 4748000.00 7252000.00
+
+(5 rows affected)
+Category Total
+-------- -----
+Sale 58180000.00
+Refund 450000.00
+Expense 2933000.00
+Procurement 35820000.00
+
+(4 rows affected)
+RequestID RequestType RequestedBy Amount Reason RequestDate
+--------- ----------- ----------- ------ ------ -----------
+4 Vehicle Transfer Nadia Hussain NULL Karachi needs more stock of this model 2026-11-20 12:00:00.000
+6 Procurement Faisal Mehmood NULL Battery stock is below reorder level 2026-11-21 15:00:00.000
+8 Discount Hamza Tariq 120000.00 Customer paying full amount upfront 2026-11-22 16:00:00.000
+
+(3 rows affected)
+RequestID RequestType ActionBy Action Remarks ActionDate
+--------- ----------- -------- ------ ------- ----------
+1 Discount Zain Abbas Submitted NULL 2026-09-28 08:30:00.000
+1 Discount System Administrator Approved Approved as a loyal customer 2026-09-28 11:30:00.000
+2 Discount Maryam Javed Submitted NULL 2026-09-27 11:45:00.000
+2 Discount System Administrator Rejected Discount too high for this model 2026-09-27 14:45:00.000
+3 Vehicle Transfer Nadia Hussain Submitted NULL 2026-10-08 10:00:00.000
+3 Vehicle Transfer System Administrator Approved Transfer approved 2026-10-08 13:00:00.000
+4 Vehicle Transfer Nadia Hussain Submitted NULL 2026-11-20 12:00:00.000
+5 Refund Maryam Javed Submitted NULL 2026-11-14 13:00:00.000
+5 Refund Saad Akhtar Approved Refund approved as per policy 2026-11-14 16:00:00.000
+6 Procurement Faisal Mehmood Submitted NULL 2026-11-21 15:00:00.000
+7 Procurement Nadia Hussain Submitted NULL 2026-10-02 11:00:00.000
+7 Procurement Saad Akhtar Approved Within budget 2026-10-02 14:00:00.000
+8 Discount Hamza Tariq Submitted NULL 2026-11-22 16:00:00.000
+
+(13 rows affected)
+RequestType RequestStatus TotalRequests
+----------- ------------- -------------
+Discount Approved 1
+Discount Pending 1
+Discount Rejected 1
+Procurement Approved 1
+Procurement Pending 1
+Refund Approved 1
+Vehicle Transfer Approved 1
+Vehicle Transfer Pending 1
+
+(8 rows affected)
+UserID FullName Username RoleName Branch IsActive
+------ -------- -------- -------- ------ --------
+1 System Administrator admin Administrator Head Office 1
+3 Ayesha Malik ayesha.malik Sales Consultant Lahore Gulberg Showroom 1
+4 Bilal Ahmed bilal.ahmed Sales Consultant Islamabad Blue Area Showroom 1
+7 Fatima Noor fatima.noor Sales Consultant Karachi Shahrah-e-Faisal Showroom 1
+2 Hamza Tariq hamza.tariq Sales Consultant Lahore Gulberg Showroom 1
+9 Maryam Javed maryam.javed Sales Consultant Faisalabad Canal Road Showroom 1
+5 Sana Iqbal sana.iqbal Sales Consultant Islamabad Blue Area Showroom 1
+6 Usman Shah usman.shah Sales Consultant Karachi Shahrah-e-Faisal Showroom 1
+8 Zain Abbas zain.abbas Sales Consultant Rawalpindi Saddar Showroom 1
+10 Imran Qureshi imran.qureshi Workshop Manager Lahore Gulberg Showroom 1
+11 Kashif Raza kashif.raza Workshop Manager Karachi Shahrah-e-Faisal Showroom 1
+13 Faisal Mehmood faisal.mehmood Inventory Manager Islamabad Blue Area Showroom 1
+12 Nadia Hussain nadia.hussain Inventory Manager Lahore Gulberg Showroom 1
+15 Hina Pervaiz hina.pervaiz Finance Officer Islamabad Blue Area Showroom 1
+14 Saad Akhtar saad.akhtar Finance Officer Lahore Gulberg Showroom 1
+
+(15 rows affected)
+BranchName CarsSold SalesValue
+---------- -------- ----------
+Lahore Gulberg Showroom 3 23410000.00
+Islamabad Blue Area Showroom 3 22500000.00
+Karachi Shahrah-e-Faisal Showroom 2 11450000.00
+Faisalabad Canal Road Showroom 2 10100000.00
+Rawalpindi Saddar Showroom 2 9850000.00
+
+(5 rows affected)
+Make ModelName CarsSold
+---- --------- --------
+Toyota Corolla 4
+Honda City 2
+Honda Civic 2
+Suzuki Alto 1
+Suzuki Cultus 1
+Hyundai Tucson 1
+Toyota Yaris 1
+
+(7 rows affected)
